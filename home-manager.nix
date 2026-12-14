@@ -310,7 +310,12 @@ username:
 
   programs.git = {
     enable = true;
-
+    userName = "Ernest Wong";
+    userEmail = "sudo@ernestwong.nz";
+    signing = {
+      key = "0xCA3276A11AEAFA27";
+      signByDefault = true;
+    };
     settings = {
       pull.rebase = false;
       credential."https://github.com".helper = "!gh auth git-credential";
