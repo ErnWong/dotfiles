@@ -49,6 +49,13 @@
     ];
   };
 
+  # Put tmp on ram-backed tmpfs to speed up builds
+  fileSystems."/nix/var/nix/builds" = {
+    device = "none";
+    fsType = "tmpfs";
+    options = [ "defaults" "size=32G" "mode=0755" ];
+  };
+
   swapDevices = [ { device = "/dev/disk/by-label/swap"; } ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
