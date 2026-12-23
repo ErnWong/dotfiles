@@ -293,6 +293,8 @@
     jack.enable = true;
   };
 
+  services.actual.enable = true;
+
   system.stateVersion = "23.11";
 
   time.timeZone = "Pacific/Auckland";
