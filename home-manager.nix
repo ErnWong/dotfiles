@@ -747,6 +747,59 @@ username:
       "x-scheme-handler/https" = "brave-browser.desktop";
       "x-scheme-handler/about" = "brave-browser.desktop";
       "x-scheme-handler/unknown" = "brave-browser.desktop";
+      "x-scheme-handler/mailto" = [ "thunderbird.desktop" ];
+      "message/rfc822" = [ "thunderbird.desktop" ];
+      "application/x-extension-eml" = [ "thunderbird.desktop" ];
+    };
+  };
+
+  programs.gpg = {
+    enable = true;
+    scdaemonSettings = {
+      disable-ccid = true;
+    };
+  };
+  services.gpg-agent = {
+    enable = true;
+    enableSshSupport = true;
+    enableExtraSocket = true;
+    pinentry.package = pkgs.pinentry-gnome3;
+    defaultCacheTtl = 3600;
+    maxCacheTtl = 7200;
+  };
+  home.sessionVariables = {
+    SSH_AUTH_SOCK = "$(gpgconf --list-dirs agent-ssh-socket)";
+  };
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    settings = {
+      "*" = {
+        identitiesOnly = true; # Prevent SSH from blindly trying every key in gpg-agent and risk "Too many authentication failures" or trigger fail2ban
+        serverAliveInterval = 60;
+
+        # Defaults:
+        forwardAgent = false;
+        AddKeysToAgent = "no";
+        Compression = false;
+        ServerAliveCountMax = 3;
+        HashKnownHosts = false;
+        UserKnownHostsFile = "~/.ssh/known_hosts";
+        ControlMaster = "no";
+        ControlPath = "~/.ssh/master-%r@%n:%p";
+        ControlPersist = "no";
+      };
+    };
+  };
+  programs.thunderbird = {
+    enable = true;
+    profiles.default = {
+      isDefault = true;
+      withExternalGnupg = true;
+      settings = {
+        # Ensures Thunderbird explicitly looks for external GnuPG
+        "mail.openpgp.allow_external_gnupg" = true;
+      };
     };
   };
 }

@@ -46,6 +46,10 @@
     pkgs.util-linux
     pkgs.whois
     pkgs.zip
+
+    pkgs.yubikey-manager
+    pkgs.gnupg
+    pkgs.pinentry-gnome3
   ];
 
   environment.shellAliases = {
@@ -271,6 +275,13 @@
   };
 
   services.earlyoom.enable = true;
+
+  hardware.gpgSmartcards.enable = true;
+  services.udev.packages = [ pkgs.libfido2 ];
+  programs.ssh.startAgent = false; # Avoid conflict with gpg-agent
+  services.pcscd.enable = true;
+  services.gnome.gnome-keyring.enable = false; # Avoid conflict with SSH_AUTH_SOCK / gnupg agent.
+  services.gnome.gcr-ssh-agent.enable = false; # Avoid conflict with SSH_AUTH_SOCK / gnupg agent.
 
   security.rtkit.enable = true; # Allows pipewire ask for realtime priority.
   services.pulseaudio.enable = false; # Conflicts with pipewire.
