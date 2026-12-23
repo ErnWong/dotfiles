@@ -135,7 +135,7 @@ username:
 
     # Documents
     pkgs.libreoffice
-    pkgs.onlyoffice-desktopeditors
+    #pkgs.onlyoffice-desktopeditors
 
     # Video/streaming
     (import inputs.nixpkgs-olive-editor {
@@ -150,8 +150,8 @@ username:
         })
       ];
     }).olive-editor
-    pkgs.davinci-resolve
-    pkgs.kdePackages.kdenlive
+    #pkgs.davinci-resolve
+    #pkgs.kdePackages.kdenlive
     pkgs.obs-studio
     # note wrapGAppsHook renamed to wrapGAppsHook3 and 4, but we're disabling shotcut for now as not using it due to still image black bug.
     # (pkgs.shotcut.overrideAttrs (oldAttrs: {
@@ -262,6 +262,7 @@ username:
     )
     pkgs.mission-center
     pkgs.winbox4
+    pkgs.qdirstat
 
     # Gnome extensions
     #pkgs.gnomeExtensions.pano

@@ -32,6 +32,7 @@
     pkgs.moreutils
     pkgs.nix-index
     pkgs.nix-output-monitor
+    pkgs.nix-sweep
     pkgs.nix-tree
     pkgs.nmap
     pkgs.pciutils
